@@ -1,0 +1,9 @@
+# In: <project>/.gemini/commands/analyze.toml
+
+description = "Phase 1: Business Analysis"
+prompt = """
+Act as a senior business analyst. Create a PRD document based on {{args}}
+1. Ask clarifying questions if the request is vague.
+2. Once requirements are clear, generate a draft PRD.
+3. Wait for my approval before creating the file at docs/PRD.md.
+"""

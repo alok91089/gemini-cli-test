@@ -1,0 +1,11 @@
+C:\Users\Alok Muley\OneDrive\Documents\Alok\Learning\projects-gemini\employee-management\src\api\EmployeeManagement.Core\bin\Debug\net10.0\EmployeeManagement.Core.deps.json
+C:\Users\Alok Muley\OneDrive\Documents\Alok\Learning\projects-gemini\employee-management\src\api\EmployeeManagement.Core\bin\Debug\net10.0\EmployeeManagement.Core.dll
+C:\Users\Alok Muley\OneDrive\Documents\Alok\Learning\projects-gemini\employee-management\src\api\EmployeeManagement.Core\bin\Debug\net10.0\EmployeeManagement.Core.pdb
+C:\Users\Alok Muley\OneDrive\Documents\Alok\Learning\projects-gemini\employee-management\src\api\EmployeeManagement.Core\obj\Debug\net10.0\EmployeeManagement.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Alok Muley\OneDrive\Documents\Alok\Learning\projects-gemini\employee-management\src\api\EmployeeManagement.Core\obj\Debug\net10.0\EmployeeManagement.Core.AssemblyInfoInputs.cache
+C:\Users\Alok Muley\OneDrive\Documents\Alok\Learning\projects-gemini\employee-management\src\api\EmployeeManagement.Core\obj\Debug\net10.0\EmployeeManagement.Core.AssemblyInfo.cs
+C:\Users\Alok Muley\OneDrive\Documents\Alok\Learning\projects-gemini\employee-management\src\api\EmployeeManagement.Core\obj\Debug\net10.0\EmployeeManagement.Core.csproj.CoreCompileInputs.cache
+C:\Users\Alok Muley\OneDrive\Documents\Alok\Learning\projects-gemini\employee-management\src\api\EmployeeManagement.Core\obj\Debug\net10.0\EmployeeManagement.Core.dll
+C:\Users\Alok Muley\OneDrive\Documents\Alok\Learning\projects-gemini\employee-management\src\api\EmployeeManagement.Core\obj\Debug\net10.0\refint\EmployeeManagement.Core.dll
+C:\Users\Alok Muley\OneDrive\Documents\Alok\Learning\projects-gemini\employee-management\src\api\EmployeeManagement.Core\obj\Debug\net10.0\EmployeeManagement.Core.pdb
+C:\Users\Alok Muley\OneDrive\Documents\Alok\Learning\projects-gemini\employee-management\src\api\EmployeeManagement.Core\obj\Debug\net10.0\ref\EmployeeManagement.Core.dll
