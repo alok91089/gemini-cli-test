@@ -47,7 +47,7 @@ namespace EmployeeManagement.Infrastructure.Data
                 {
                     EntityName = entry.Entity.GetType().Name,
                     OrganizationId = _tenantProvider.GetTenantId(),
-                    UserId = Guid.Empty // This should ideally be set from a user context
+                    UserId = _tenantProvider.GetUserId()
                 };
                 
                 auditEntries.Add(auditEntry);

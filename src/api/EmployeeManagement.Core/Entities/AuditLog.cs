@@ -1,8 +1,9 @@
 using System;
+using EmployeeManagement.Core.Interfaces;
 
 namespace EmployeeManagement.Core.Entities
 {
-    public class AuditLog
+    public class AuditLog : IMultiTenant
     {
         public long Id { get; set; }
         public Guid OrganizationId { get; set; }

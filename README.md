@@ -71,14 +71,24 @@ employee-management/
 - **CSRF Protection:** Strict SameSite cookie policy.
 
 ### Data Isolation
-- A global EF Core `QueryFilter` automatically appends `WHERE OrganizationId = '...'` to every database query based on the current user's token claims. This prevents cross-tenant data leakage at the deepest level.
+- Data is isolated using a "Shared Database, Discriminator Column" strategy.
+- Every entity implements `IMultiTenant`, ensuring it has an `OrganizationId`.
+- **Explicit Filtering:** All service-level queries explicitly filter by the `OrganizationId` derived from the current user's JWT claims, providing robust multi-tenant protection.
+- **Audit Scoping:** Audit logs are also scoped to the organization, preventing cross-tenant leakage of change history.
 
-### Audit Trail
-- An EF Core `SaveChangesInterceptor` captures every entity change within a transaction.
-- Changes are serialized to JSON and stored in the `AuditLogs` table, linked to the `OrganizationId` and `UserId`.
+## 🐞 Bug Fixes & Improvements (March 2026)
+
+The following issues were identified during end-to-end testing and have been resolved:
+- **Multi-Tenancy:** Fixed a critical bug where static query filters caused data invisibility.
+- **Security:** Resolved a major cross-tenant data leakage vulnerability in audit logs.
+- **Audit Integrity:** Added User ID capture to all audit logs for better accountability.
+- **Audit Completeness:** Included address changes in the employee audit history view.
+- **Validation:** Implemented Date of Birth (DOB) validation to prevent future dates.
+- **UI/UX:** Added loading spinners, error alerts, and modern styling ("EMS Pro" theme).
+- **Testing:** Enhanced E2E test script with mandatory count assertions.
 
 ## 🧪 Testing
 Run the automated end-to-end test script to verify all core functions:
 ```powershell
-./scripts/e2e-test.ps1
+powershell -ExecutionPolicy Bypass -File ./scripts/e2e-test.ps1
 ```

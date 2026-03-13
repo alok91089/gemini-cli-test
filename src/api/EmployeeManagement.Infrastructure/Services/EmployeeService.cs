@@ -23,9 +23,11 @@ namespace EmployeeManagement.Infrastructure.Services
 
         public async Task<IEnumerable<EmployeeDTO>> SearchEmployeesAsync(string? searchTerm)
         {
+            var orgId = _tenantProvider.GetTenantId();
             var query = _context.Employees
+                .IgnoreQueryFilters()
                 .Include(e => e.Addresses)
-                .Where(e => !e.IsDeleted);
+                .Where(e => e.OrganizationId == orgId && !e.IsDeleted);
 
             if (!string.IsNullOrEmpty(searchTerm))
             {
@@ -38,15 +40,22 @@ namespace EmployeeManagement.Infrastructure.Services
 
         public async Task<EmployeeDTO?> GetEmployeeByIdAsync(Guid id)
         {
+            var orgId = _tenantProvider.GetTenantId();
             var employee = await _context.Employees
+                .IgnoreQueryFilters()
                 .Include(e => e.Addresses)
-                .FirstOrDefaultAsync(e => e.Id == id && !e.IsDeleted);
+                .FirstOrDefaultAsync(e => e.Id == id && e.OrganizationId == orgId && !e.IsDeleted);
 
             return employee == null ? null : MapToDto(employee);
         }
 
         public async Task<EmployeeDTO> CreateEmployeeAsync(EmployeeDTO employeeDto)
         {
+            if (employeeDto.DOB > DateTime.UtcNow)
+            {
+                throw new ArgumentException("Date of Birth cannot be in the future.");
+            }
+
             var orgId = _tenantProvider.GetTenantId();
             var employee = new Employee
             {
@@ -80,9 +89,11 @@ namespace EmployeeManagement.Infrastructure.Services
 
         public async Task<EmployeeDTO?> UpdateEmployeeAsync(Guid id, EmployeeDTO employeeDto)
         {
+            var orgId = _tenantProvider.GetTenantId();
             var employee = await _context.Employees
+                .IgnoreQueryFilters()
                 .Include(e => e.Addresses)
-                .FirstOrDefaultAsync(e => e.Id == id && !e.IsDeleted);
+                .FirstOrDefaultAsync(e => e.Id == id && e.OrganizationId == orgId && !e.IsDeleted);
 
             if (employee == null) return null;
 
@@ -95,7 +106,6 @@ namespace EmployeeManagement.Infrastructure.Services
             // Simple address update logic: remove existing and re-add from DTO
             _context.Addresses.RemoveRange(employee.Addresses);
             
-            var orgId = _tenantProvider.GetTenantId();
             employee.Addresses = employeeDto.Addresses.Select(a => new Address
             {
                 Id = Guid.NewGuid(),
@@ -117,7 +127,11 @@ namespace EmployeeManagement.Infrastructure.Services
 
         public async Task<bool> SoftDeleteEmployeeAsync(Guid id)
         {
-            var employee = await _context.Employees.FindAsync(id);
+            var orgId = _tenantProvider.GetTenantId();
+            var employee = await _context.Employees
+                .IgnoreQueryFilters()
+                .FirstOrDefaultAsync(e => e.Id == id && e.OrganizationId == orgId);
+
             if (employee == null) return false;
 
             employee.IsDeleted = true;

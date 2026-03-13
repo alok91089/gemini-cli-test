@@ -71,11 +71,16 @@ namespace EmployeeManagement.Api.Controllers
         [HttpGet("{id}/audit")]
         public async Task<IActionResult> GetAuditLogs(Guid id)
         {
-            // The EntityId in AuditLogs is stored as a JSON string: {"Id":"..."}
+            // The EntityId in AuditLogs is stored as a JSON string: {"Id":"..."} or {"EmployeeId":"...", "Id":"..."} for addresses
             var entityIdJson = JsonConvert.SerializeObject(new { Id = id });
+            
+            // We also want to find addresses associated with this employee
+            // In our system, addresses have EmployeeId
+            var addressEntityIdPattern = $"\"EmployeeId\":\"{id}\"";
 
             var logs = await _context.AuditLogs
-                .Where(l => l.EntityName == "Employee" && l.EntityId == entityIdJson)
+                .Where(l => (l.EntityName == "Employee" && l.EntityId == entityIdJson) || 
+                            (l.EntityName == "Address" && l.EntityId.Contains(addressEntityIdPattern)))
                 .OrderByDescending(l => l.Timestamp)
                 .ToListAsync();
 

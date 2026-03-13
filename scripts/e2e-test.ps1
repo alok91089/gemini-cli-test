@@ -79,12 +79,16 @@ try {
     # 5. List Employees (Verify Multi-Tenancy / Scoping)
     Write-Step "Step 4: Verifying employee in list..."
     $ListResult = curl.exe -s -X GET "$BaseUrl/api/employees" -b $CookieFile
-    Write-Host "List Count: $(($ListResult | ConvertFrom-Json).Count)"
+    $List = $ListResult | ConvertFrom-Json
+    Write-Host "List Count: $($List.Count)"
+    if ($List.Count -lt 1) { throw "Verification Failed: Employee list is empty!" }
 
     # 6. Check Audit Logs
     Write-Step "Step 5: Verifying audit logs..."
     $AuditResult = curl.exe -s -X GET "$BaseUrl/api/employees/$EmployeeId/audit" -b $CookieFile
-    Write-Host "Audit Entries: $(($AuditResult | ConvertFrom-Json).Count)"
+    $Audit = $AuditResult | ConvertFrom-Json
+    Write-Host "Audit Entries: $($Audit.Count)"
+    if ($Audit.Count -lt 1) { throw "Verification Failed: Audit log is empty!" }
 
     Write-Host "`n[SUCCESS] End-to-end test completed successfully!" -ForegroundColor Green
 

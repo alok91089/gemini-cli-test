@@ -7,11 +7,8 @@ namespace EmployeeManagement.Infrastructure.Data
 {
     public class ApplicationDbContext : DbContext
     {
-        private readonly ITenantProvider _tenantProvider;
-
-        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options, ITenantProvider tenantProvider) : base(options)
+        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
         {
-            _tenantProvider = tenantProvider;
         }
 
         public DbSet<Organization> Organizations { get; set; }
@@ -49,7 +46,6 @@ namespace EmployeeManagement.Infrastructure.Data
             {
                 entity.HasKey(e => e.Id);
                 entity.Property(e => e.Name).IsRequired().HasMaxLength(50);
-                // Npgsql will map List<string> to text[] by default
             });
 
             // User configuration
@@ -98,22 +94,8 @@ namespace EmployeeManagement.Infrastructure.Data
                     .OnDelete(DeleteBehavior.Cascade);
             });
 
-            // Apply Global Query Filters for IMultiTenant entities
-            var tenantId = _tenantProvider.GetTenantId();
-            
             foreach (var entityType in modelBuilder.Model.GetEntityTypes())
             {
-                if (typeof(IMultiTenant).IsAssignableFrom(entityType.ClrType))
-                {
-                    var parameter = Expression.Parameter(entityType.ClrType, "e");
-                    var property = Expression.Property(parameter, nameof(IMultiTenant.OrganizationId));
-                    var filter = Expression.Lambda(
-                        Expression.Equal(property, Expression.Constant(tenantId)),
-                        parameter);
-
-                    modelBuilder.Entity(entityType.ClrType).HasQueryFilter(filter);
-                }
-
                 // Fix for PostgreSQL timestamp with time zone
                 var properties = entityType.GetProperties()
                     .Where(p => p.ClrType == typeof(DateTime) || p.ClrType == typeof(DateTime?));

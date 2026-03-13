@@ -16,11 +16,24 @@ namespace EmployeeManagement.Infrastructure.Services
 
         public Guid GetTenantId()
         {
-            var claimValue = _httpContextAccessor.HttpContext?.User?.FindFirst("org_id")?.Value;
+            var user = _httpContextAccessor.HttpContext?.User;
+            var claimValue = user?.FindFirst("org_id")?.Value;
             
             if (Guid.TryParse(claimValue, out var tenantId))
             {
                 return tenantId;
+            }
+
+            return Guid.Empty;
+        }
+
+        public Guid GetUserId()
+        {
+            var claimValue = _httpContextAccessor.HttpContext?.User?.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+            if (Guid.TryParse(claimValue, out var userId))
+            {
+                return userId;
             }
 
             return Guid.Empty;
