@@ -200,5 +200,4 @@ jspm_packages/
 
 # Angular DevKit
 .angular-devkit/
-.gemini/
 gha-creds-*.json
